@@ -1,23 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pf-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Contact Us | Student Room Africa</title>
-    <meta name="description" content="Questions, feedback or ideas for Student Room Africa&#x27;s free LGCSE Maths resources? Call or WhatsApp us, or send a message.">
+    <title>Contact Us | The Student Room Africa</title>
+    <meta name="description" content="Questions, feedback or ideas for The Student Room Africa&#x27;s free LGCSE Maths resources? Call or WhatsApp us, or send a message.">
     <link rel="canonical" href="https://thestudentroom.africa/pages/contact.html">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Student Room Africa">
+    <meta property="og:site_name" content="The Student Room Africa">
     <meta property="og:title" content="Contact Us">
-    <meta property="og:description" content="Questions, feedback or ideas for Student Room Africa&#x27;s free LGCSE Maths resources? Call or WhatsApp us, or send a message.">
+    <meta property="og:description" content="Questions, feedback or ideas for The Student Room Africa&#x27;s free LGCSE Maths resources? Call or WhatsApp us, or send a message.">
     <meta property="og:url" content="https://thestudentroom.africa/pages/contact.html">
-    <meta property="og:image" content="https://thestudentroom.africa/icon-512.png">
+    <meta property="og:image" content="https://thestudentroom.africa/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Student Room Africa: free LGCSE Maths revision">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us">
+    <meta name="twitter:description" content="Questions, feedback or ideas for The Student Room Africa&#x27;s free LGCSE Maths resources? Call or WhatsApp us, or send a message.">
+    <meta name="twitter:image" content="https://thestudentroom.africa/og-image.png">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/pages//css/contentStyles.css" />
+    <link rel="stylesheet" href="/pages/css/contentStyles.css" />
+    <link rel="stylesheet" href="/pages/css/mobileNav.css" />
+    <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+    <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+    <link rel="stylesheet" href="/pages/css/pagefind-theme.css" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2196SE4PND"></script>
@@ -41,21 +50,22 @@
             padding: 1rem 1.5rem;
             border-radius: 20px;
             margin: 0 0 2rem 0;
-            background: rgba(244, 185, 66, 0.05);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
         }
 
         .contact-header h1 {
-            font-family: 'Zilla Slab', serif;
+            font-family: var(--font-heading);
             font-weight: 700;
             font-size: 2.2rem;
             margin: 0 0 0.4rem 0;
             letter-spacing: -0.01em;
-            color: #ffda9e;
+            color: var(--text-primary);
         }
 
         .contact-header p {
             margin: 0;
-            color: #bbb;
+            color: var(--text-secondary);
             font-size: 1rem;
             line-height: 1.5;
         }
@@ -68,34 +78,34 @@
         }
 
         .contact-card {
-            background: rgba(255,255,255,0.03);
+            background: var(--bg-tertiary);
             border-radius: 20px;
             padding: 1.5rem;
-            border: 1px solid #2a2a2a;
+            border: 1px solid var(--border);
             transition: all 0.2s ease;
         }
 
         .contact-card:hover {
-            border-color: #f4b942;
-            background: rgba(244, 185, 66, 0.05);
+            border-color: var(--accent);
+            background: var(--bg-secondary);
             transform: translateY(-2px);
         }
 
         .contact-card h3 {
-            font-family: 'Zilla Slab', serif;
+            font-family: var(--font-heading);
             font-size: 1.2rem;
             margin: 0 0 0.5rem 0;
-            color: #ffcf8a;
+            color: var(--text-primary);
         }
 
         .contact-card p {
             margin: 0.3rem 0;
-            color: #ddd;
+            color: var(--text-body);
             font-size: 0.95rem;
         }
 
         .contact-card .label {
-            color: #888;
+            color: var(--text-muted);
             font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -104,116 +114,37 @@
         .contact-card .value {
             font-size: 1.1rem;
             font-weight: 500;
-            color: #fff;
+            color: var(--text-primary);
+            overflow-wrap: anywhere;
         }
 
         .contact-card .value a {
-            color: #ffcf8a;
+            color: #75b5fd;
             text-decoration: none;
         }
 
         .contact-card .value a:hover {
-            color: #f4b942;
+            color: #a8d0ff;
             text-decoration: underline;
         }
 
         .contact-note {
-            background: rgba(36, 56, 48, 0.3);
+            background: var(--accent-bg);
             border-radius: 16px;
             padding: 1rem 1.5rem;
-            /* border-left: 3px solid #f4b942; */
+            border: 1px solid var(--border);
             margin: 1.5rem 0;
         }
 
         .contact-note p {
             margin: 0;
             font-size: 0.9rem;
-            color: #bbb;
+            color: var(--text-body);
             line-height: 1.6;
         }
 
         .contact-note strong {
-            color: #ffcf8a;
-        }
-
-        /* ── FOOTER ── */
-        .site-footer {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border);
-            padding: 2rem 0 1.5rem;
-            margin-top: 0;
-            width: 100%;
-        }
-
-        .footer-inner {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-section h4 {
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.4rem;
-        }
-
-        .footer-section ul li a {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-
-        .footer-section ul li a:hover {
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .footer-bottom {
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .footer-bottom p {
-            margin: 0;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .footer-bottom a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.75rem;
-        }
-
-        .footer-bottom a:hover {
-            color: var(--text-primary);
-            text-decoration: underline;
+            color: #75b5fd;
         }
 
         @media (max-width: 640px) {
@@ -226,69 +157,47 @@
             .contact-header h1 {
                 font-size: 1.6rem;
             }
-            .footer-content {
-                grid-template-columns: 1fr 1fr;
-                gap: 1.5rem;
-            }
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
         }
 
         @media (max-width: 480px) {
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            .site-footer {
-                padding: 1.5rem 0 1rem;
-            }
-            .footer-inner {
-                padding: 0 16px;
-            }
         }
     </style>
+    <link rel="stylesheet" href="/pages/css/footer.css" />
 </head>
 
-<body>
+<body data-root="../">
+<noscript><div style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#1c1c1c;color:#f5f5f5;border-top:1px solid #444;padding:10px 16px;font:14px/1.4 system-ui,sans-serif;text-align:center">JavaScript is turned off in your browser. Search, the revision tracker and the mobile menu need it to work, so please turn it on.</div></noscript>
 
     <!-- TOP NAV -->
     <nav class="top-nav">
         <a href="/index.html" class="logo">
-            <span class="logo-m">Student Room Africa</span>
+            <span class="logo-m">The Student Room Africa</span>
         </a>
         <div class="nav-links">
-            <a href="lesotho/conversions.html">Study Guide</a>
-            <a href="lesotho/tracker.html">Revision Tracker</a>
-            <a href="/pages/lesotho/past-papers.html">Past Papers</a>
-            <a href="lesotho/questionBank/question-bank.html">Question Bank</a>
+            <a href="lesotho/maths/conversions.html">Study Guide</a>
+            <a href="lesotho/maths/tracker.html">Revision Tracker</a>
+            <a href="/pages/lesotho/maths/past-papers.html">Past Papers</a>
+            <a href="lesotho/maths/questionBank/question-bank.html">Question Bank</a>
         </div>
         
         <div class="nav-right">
-            <button class="search-btn">
-                <span class="search-icon">🔍</span>
-                <span style="display:none" class="search-label">Search ...</span>
-                <kbd class="kbd">/</kbd>
-            </button>
+            <pagefind-modal-trigger></pagefind-modal-trigger>
+            <pagefind-modal></pagefind-modal>
         </div>
     </nav>
 
-    <!-- SCRIMBA BANNER -->
+    <!-- SPONSOR BANNER (hidden until sponsor details are ready; remove the comment markers to show it again)
     <div class="scrimba-banner" data-nosnippet data-pagefind-ignore="all">
         Learn frontend, backend, and AI from our course partner <a href="#">Scrimba</a>
     </div>
+    -->
 
     <!-- BREADCRUMB BAR -->
     <div class="breadcrumb-bar">
         <div class="breadcrumbs">
             <a href="lesotho/lesotho.html">Lesotho</a><span class="bc-sep">›</span>
-            <a href="lesotho/lgcse.html">L.G.C.S.E</a><span class="bc-sep">›</span>
+            <a href="lesotho/maths/maths.html">Maths</a><span class="bc-sep">›</span>
             <span>Contact</span>
-        </div>
-        <div class="breadcrumb-right">
-            <button>Theme</button>
-            <button>English (US)</button>
         </div>
     </div>
 
@@ -305,94 +214,94 @@
         <div class="contact-grid">
             <!-- Phone -->
             <div class="contact-card">
-                <h3>Phone</h3>
+                <h3 aria-level="2">Phone</h3>
                 <p class="label">Call or WhatsApp</p>
                 <p class="value"><a href="tel:+26663615957">+266 6361 5957</a></p>
-                <p style="font-size: 0.8rem; color: #888; margin-top: 0.5rem;">Available during business hours</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Available during business hours</p>
             </div>
 
             <!-- Email -->
             <div class="contact-card">
-                <h3>Email</h3>
+                <h3 aria-level="2">Email</h3>
                 <p class="label">Send us a message</p>
                 <p class="value">
                     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revisionguides.grade11.deal@gmail.com" target="_blank">revisionguides.grade11.deal@gmail.com</a>
                 </p>
-                <p style="font-size: 0.8rem; color: #888; margin-top: 0.5rem;">We aim to respond within 24 hours</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">We aim to respond within 24 hours</p>
             </div>
 
             <!-- Website -->
             <div class="contact-card">
-                <h3>Website</h3>
+                <h3 aria-level="2">Website</h3>
                 <p class="label">Our online platform</p>
-                <p class="value"><a href="https://www.studentroomafrica.edu" target="_blank">www.studentroomafrica.edu</a></p>
-                <p style="font-size: 0.8rem; color: #888; margin-top: 0.5rem;">Currently under construction.</p>
+                <p class="value"><a href="https://thestudentroom.africa" target="_blank" rel="noopener">thestudentroom.africa</a></p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Free LGCSE Maths study guides, past papers and a question bank.</p>
             </div>
         </div>
 
         <!-- Note Box -->
         <div class="contact-note">
             <p><strong>Looking for answers?</strong><br>
-            Answer keys to all study guides will be available for free on our website <strong>www.studentroomafrica.edu</strong> starting January 2025. The website will also give you access to loads of resources to help you excel across all subjects under the Lesotho General Certificate of Secondary Education.</p>
+            Answer booklets and worked answers are being added to <strong>thestudentroom.africa</strong> for free, alongside the study guides, question bank and past papers. More subjects across the Lesotho General Certificate of Secondary Education (LGCSE) are on the way.</p>
         </div>
 
         <div style="margin-top: 1.5rem; font-size: 0.8rem; color: #666; text-align: center;">
-            <p>Student Room Africa — Your academic excellence is our pride!</p>
+            <p>The Student Room Africa — Your academic excellence is our pride!</p>
         </div>
 
     </main>
 
     <!-- ── FOOTER ── -->
     <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>LGCSE Mathematics</h4>
-                    <ul>
-                        <li><a href="/pages/lesotho/fractions.html">Fractions</a></li>
-                        <li><a href="/pages/lesotho/ratios-and-percentages.html">Ratios and Percentages</a></li>
-                        <li><a href="/pages/lesotho/trigonometry.html">Trigonometry</a></li>
-                        <li><a href="/pages/lesotho/pythagoras-theorem.html">Pythagoras Theorem</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Resources</h4>
-                    <ul>
-                        <li><a href="/pages/lesotho/conversions.html">Study Guide</a></li>
-                        <li><a href="/pages/lesotho/tracker.html">Revision Tracker</a></li>
-                        <li><a href="/pages/lesotho/questionBank/question-bank.html">Question Bank</a></li>
-                        <li><a href="/pages/lesotho/past-papers.html">Past Papers</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="/pages/lesotho/conversions.html">Conversions</a></li>
-                        <li><a href="/pages/lesotho/interest.html">Simple &amp; Compound Interest</a></li>
-                        <li><a href="/pages/lesotho/linear-equations.html">Linear Equations</a></li>
-                        <li><a href="/pages/lesotho/functions.html">Functions</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>About</h4>
-                    <ul>
-                        <li><a href="contact.html">Contact Us</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Use</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Student Room Africa. All rights reserved.</p>
-                <p>
-                    <a href="#">Privacy</a> &middot;
-                    <a href="#">Terms</a> &middot;
-                    <a href="contact.html">Contact</a>
-                </p>
-            </div>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h2>LGCSE Syllabus</h2>
+            <ul>
+                <li><a href="#">Physics</a></li>
+                <li><a href="/pages/lesotho/maths/maths.html">Mathematics</a></li>
+                <li><a href="#">Chemistry</a></li>
+                <li><a href="#">Physical Science</a></li>
+            </ul>
         </div>
+        <div class="footer-section">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="/pages/lesotho/maths/conversions.html">Study Guide</a></li>
+                <li><a href="/pages/lesotho/maths/tracker.html">Revision Tracker</a></li>
+                <li><a href="/pages/lesotho/maths/questionBank/question-bank.html">Question Bank</a></li>
+                <li><a href="/pages/lesotho/maths/past-papers.html">Past Papers</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="/pages/lesotho/maths/conversions.html">Conversions</a></li>
+                <li><a href="/pages/lesotho/maths/interest.html">Simple &amp; Compound Interest</a></li>
+                <li><a href="/pages/lesotho/maths/linear-equations.html">Linear Equations</a></li>
+                <li><a href="/pages/lesotho/maths/functions.html">Functions</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h2>About</h2>
+            <ul>
+                <li><a href="/pages/about.html">About Us</a></li>
+                <li><a href="/pages/contact.html">Contact</a></li>
+                <li><a href="/pages/privacy.html">Privacy Policy</a></li>
+                <li><a href="/pages/terms.html">Terms of Use</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 The Student Room Africa (Pty) Ltd. All rights reserved.</p>
+        <p>
+            <a href="/pages/privacy.html">Privacy</a> &middot;
+            <a href="/pages/terms.html">Terms</a> &middot;
+            <a href="/pages/contact.html">Contact</a>
+        </p>
+    </div>
     </footer>
 
     <script src="/pages/js/contentScript.js"></script>
+    <script src="/pages/js/mobileNav.js"></script>
 </body>
 </html>
