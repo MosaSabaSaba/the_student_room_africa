@@ -252,7 +252,7 @@
             align-items: center;
             gap: 8px;
             background: var(--electric);
-            color: var(--ink);
+            color: #fff;
             font-family: 'Manrope', sans-serif;
             font-weight: 700;
             font-size: 15px;
@@ -1075,6 +1075,7 @@
             nav { padding: 16px 24px; }
             .hero { padding: 120px 24px 60px; }
             .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+            .hero-right { order: 0; }
             .features-section, .how-section, .pricing-section, .faq-section, .testimonial-section { padding: 60px 24px; }
             .section { padding: 60px 24px; }
             .features-grid, .steps-grid { grid-template-columns: 1fr; }
@@ -1154,6 +1155,130 @@
             .feat { padding: 24px 20px; }
         }
 
+        /* ─── NAV LINKS ─── */
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a { color: var(--grey-2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--white); }
+        .nav-logo img { width: 34px; height: 34px; display: block; }
+
+        /* ─── KOENA (the mascot). Every image has the class .koena so you can animate it later ─── */
+        .koena { display: block; height: auto; position: relative; }
+
+        .hero-art {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-top: 84px;
+        }
+        .hero-art::before {
+            content: '';
+            position: absolute;
+            width: min(100%, 480px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(31,111,235,0.18) 0%, rgba(47,191,110,0.07) 45%, transparent 70%);
+        }
+        .koena-hero { width: min(100%, 400px); }
+        /* Desktop: Koena on the left, text on the right. Delete this rule to put him back on the right. */
+        .hero-right { order: -1; }
+
+        .speech {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: min(280px, 90%);
+            text-align: center;
+            background: var(--electric);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.35;
+            padding: 14px 18px;
+            border-radius: 18px;
+            z-index: 2;
+            box-shadow: 0 12px 32px rgba(31,111,235,0.3);
+        }
+        .speech::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -8px;
+            width: 18px;
+            height: 18px;
+            background: var(--electric);
+            transform: translateX(-50%) rotate(45deg);
+            border-radius: 3px;
+        }
+
+        /* ─── SUBJECTS ─── */
+        .subject-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .subject {
+            display: flex; flex-direction: column; gap: 14px;
+            background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px;
+            padding: 26px 24px; text-decoration: none; color: inherit;
+            transition: border-color 0.2s, transform 0.2s, background 0.2s;
+        }
+        .subject:hover { border-color: var(--line-2); background: var(--ink-3); transform: translateY(-2px); }
+        .subject.live { border-color: rgba(31,111,235,0.35); }
+        .subject-icon {
+            width: 44px; height: 44px; border-radius: 10px; background: var(--electric-dim);
+            display: flex; align-items: center; justify-content: center; color: var(--electric); font-size: 18px;
+        }
+        .subject h3 { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: -0.4px; }
+        .subject p { font-size: 13px; color: var(--grey-2); line-height: 1.5; }
+        .subject-tag { margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); letter-spacing: 0.06em; text-transform: uppercase; }
+        .subject.live .subject-tag { color: var(--brand-light); }
+
+        /* ─── DEMO SECTION ─── */
+        .demo-section { padding: 100px 48px; border-top: 1px solid var(--line); }
+        .demo-inner { max-width: 1200px; margin: 0 auto; }
+        .demo-stage { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: end; margin-top: 56px; }
+        .koena-side { width: min(100%, 300px); justify-self: center; }
+
+        /* ─── CALL TO ACTION ─── */
+        .cta-section { padding: 0 48px 100px; }
+        .cta-band {
+            max-width: 1200px; margin: 0 auto; background: var(--ink-3);
+            border: 1px solid var(--line-2); border-radius: 20px;
+            display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: end;
+            padding: 56px 56px 0; overflow: hidden;
+        }
+        .cta-text { padding-bottom: 56px; align-self: center; }
+        .cta-text h2 { font-family: 'Manrope', sans-serif; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+        .cta-text p { font-size: 15px; color: var(--grey-2); line-height: 1.7; margin-bottom: 28px; max-width: 440px; }
+        .koena-cta { width: min(100%, 300px); justify-self: center; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero-art { padding-top: 72px; }
+            .subject-grid { grid-template-columns: repeat(2, 1fr); }
+            .demo-section { padding: 60px 24px; }
+            .demo-stage { grid-template-columns: 1fr; gap: 24px; }
+            .koena-side { width: min(70%, 260px); }
+            .cta-section { padding: 0 24px 60px; }
+            .cta-band { grid-template-columns: 1fr; padding: 40px 28px 0; }
+            .cta-text { padding-bottom: 0; }
+            .koena-cta { width: min(70%, 260px); }
+        }
+        @media (max-width: 480px) {
+            .subject-grid { grid-template-columns: 1fr; }
+            .speech { font-size: 14px; }
+        }
+
+        /* People who turn animation off get none */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
         /* ─── SCROLL REVEALS ─── */
         .reveal {
             opacity: 0;
@@ -1179,9 +1304,14 @@
 <noscript><div style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#1c1c1c;color:#f5f5f5;border-top:1px solid #444;padding:10px 16px;font:14px/1.4 system-ui,sans-serif;text-align:center">JavaScript is turned off in your browser. Search, the revision tracker and the mobile menu need it to work, so please turn it on.</div></noscript>
     <!-- NAV -->
     <nav>
-        <div class="nav-logo">
-            
+        <a href="index.html" class="nav-logo" style="text-decoration:none">
             The Student Room Africa
+        </a>
+        <div class="nav-links">
+            <a href="pages/lesotho/maths/conversions.html">Study Guide</a>
+            <a href="pages/lesotho/maths/past-papers.html">Past Papers</a>
+            <a href="pages/lesotho/maths/questionBank/question-bank.html">Question Bank</a>
+            <a href="pages/lesotho/maths/tracker.html">Revision Tracker</a>
         </div>
         <div class="nav-pill">FREE · NO SIGN-UP</div>
     </nav>
@@ -1203,10 +1333,10 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         Start Revising for Free
                     </a>
-                    <!-- <a class="btn-ghost" href="#features">
-                        See what's inside
+                    <a class="btn-ghost" href="pages/lesotho/maths/past-papers.html">
+                        Go straight to past papers
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a> -->
+                    </a>
                 </div>
 
                 <div class="hero-stats flex-row">
@@ -1226,55 +1356,102 @@
             </div>
 
             <div class="hero-right">
-                <div class="demo-card">
-                    <div class="demo-titlebar">
-                        <div class="dot dot-r"></div>
-                        <div class="dot dot-y"></div>
-                        <div class="dot dot-g"></div>
-                        <div class="demo-titlebar-label">The Student Room Africa · Linear Equations</div>
-                    </div>
-                    <div class="demo-body">
-                        <div class="demo-section-label">Practice question</div>
-                        <div class="demo-input-block">
-                            Solve for x: 3x − 7 = 2x + 5
-                        </div>
-
-                        <div class="demo-arrow">
-                            <div class="demo-arrow-line"></div>
-                            <div class="demo-tag"><span aria-hidden="true">✦</span> Step-by-step solution</div>
-                            <div class="demo-arrow-line"></div>
-                        </div>
-
-                        <div class="demo-section-label" style="margin-top:16px;">Worked solution</div>
-                        <div class="demo-output-block">
-                            <strong>Step 1:</strong> Move terms: 3x − 2x = 5 + 7
-                            <br><br>
-                            <strong>Step 2:</strong> Simplify: x = 12
-                            <br><br>
-                            <strong>Answer: x = 12</strong>
-                        </div>
-
-                        <div class="demo-footer">
-                            <div class="demo-footer-dot"></div>
-                            From the Question Bank · Linear Equations · Core &amp; Extended
-                        </div>
-                    </div>
+                <div class="hero-art">
+                    <div class="speech">Stuck on a question? I'll show you the workings.</div>
+                    <img class="koena koena-hero"
+                         src="koena/koena-hero-720.webp"
+                         srcset="koena/koena-hero-360.webp 360w, koena/koena-hero-720.webp 720w"
+                         sizes="(max-width: 900px) 80vw, 400px"
+                         alt="Koena, the Student Room Africa robot crocodile, waving"
+                         width="720" height="964" fetchpriority="high">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TESTIMONIAL STRIP -->
-    <section class="testimonial-section">
-        <div class="testimonial-inner">
-            <div class="quote-marks">"</div>
-            <div class="quote-text">The Student Room Africa helped me actually understand functions instead of just memorizing steps. The tracker kept me consistent right up to exam day.</div>
-            <div class="quote-author">
-                <div class="author-avatar">TM</div>
-                <div class="author-info">
-                    <div class="author-name">Thabo M.</div>
-                    <div class="author-role">LGCSE Candidate · 2025</div>
-                </div>
+    <!-- SUBJECTS -->
+    <section class="section reveal" id="subjects">
+        <div class="section-header" style="margin-bottom:40px">
+            <div class="section-kicker">Pick a subject</div>
+            <h2 class="section-title">Where do you want to start?</h2>
+            <div class="section-sub">Mathematics is ready now. More LGCSE subjects are on the way.</div>
+        </div>
+        <div class="subject-grid">
+            <a class="subject live" href="pages/lesotho/maths/maths.html">
+                <div class="subject-icon"><i class="fa-solid fa-calculator"></i></div>
+                <h3>Mathematics</h3>
+                <p>Study guides, question bank, past papers and answers. Core and Extended.</p>
+                <div class="subject-tag">Available now →</div>
+            </a>
+            <a class="subject" href="#">
+                <div class="subject-icon"><i class="fa-solid fa-flask"></i></div>
+                <h3>Physical Science</h3>
+                <p>Past papers with worked answers, on the way.</p>
+                <div class="subject-tag">Coming soon</div>
+            </a>
+            <a class="subject" href="#">
+                <div class="subject-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Physics</h3>
+                <p>Notes and practice questions, on the way.</p>
+                <div class="subject-tag">Coming soon</div>
+            </a>
+            <a class="subject" href="#">
+                <div class="subject-icon"><i class="fa-solid fa-atom"></i></div>
+                <h3>Chemistry</h3>
+                <p>Notes and practice questions, on the way.</p>
+                <div class="subject-tag">Coming soon</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="demo-section">
+        <div class="demo-inner reveal">
+            <div class="section-header" style="margin-bottom:0">
+                <div class="section-kicker">See it in action</div>
+                <h2 class="section-title">Every question comes with the workings</h2>
+                <div class="section-sub">Try it yourself first, then open the step-by-step solution to check your method, not just your answer.</div>
+            </div>
+            <div class="demo-stage">
+                    <div class="demo-card">
+                        <div class="demo-titlebar">
+                            <div class="dot dot-r"></div>
+                            <div class="dot dot-y"></div>
+                            <div class="dot dot-g"></div>
+                            <div class="demo-titlebar-label">The Student Room Africa · Linear Equations</div>
+                        </div>
+                        <div class="demo-body">
+                            <div class="demo-section-label">Practice question</div>
+                            <div class="demo-input-block">
+                                Solve for x: 3x − 7 = 2x + 5
+                            </div>
+
+                            <div class="demo-arrow">
+                                <div class="demo-arrow-line"></div>
+                                <div class="demo-tag"><span aria-hidden="true">✦</span> Step-by-step solution</div>
+                                <div class="demo-arrow-line"></div>
+                            </div>
+
+                            <div class="demo-section-label" style="margin-top:16px;">Worked solution</div>
+                            <div class="demo-output-block">
+                                <strong>Step 1:</strong> Move terms: 3x − 2x = 5 + 7
+                                <br><br>
+                                <strong>Step 2:</strong> Simplify: x = 12
+                                <br><br>
+                                <strong>Answer: x = 12</strong>
+                            </div>
+
+                            <div class="demo-footer">
+                                <div class="demo-footer-dot"></div>
+                                From the Question Bank · Linear Equations · Core &amp; Extended
+                            </div>
+                        </div>
+                    </div>
+                <img class="koena koena-side"
+                     src="koena/koena-teach-happy-720.webp"
+                     srcset="koena/koena-teach-happy-360.webp 360w, koena/koena-teach-happy-720.webp 720w"
+                     sizes="(max-width: 900px) 60vw, 300px"
+                     alt="" width="720" height="964" loading="lazy">
             </div>
         </div>
     </section>
@@ -1366,57 +1543,23 @@
         </div>
     </section>
 
-    <!-- GET STARTED -->
-    <section class="pricing-section" id="get-started" style="border-top: 1px solid var(--line);">
-        <div class="pricing-inner">
-            <div class="pricing-left reveal">
-                <div class="section-kicker">Get Started</div>
-                <h2>Free to use.<br>No account.<br>No catch.</h2>
-                <p>The Student Room Africa is a free revision platform built for LGCSE students in Lesotho. Everything below is included, no payment required.</p>
-
-                <ul class="features-list">
-                    <li><div class="check" aria-hidden="true">✓</div> Full LGCSE study guides</li>
-                    <li><div class="check" aria-hidden="true">✓</div> Revision tracker, saved to your device</li>
-                    <li><div class="check" aria-hidden="true">✓</div> Practice question bank from past papers</li>
-                    <li><div class="check" aria-hidden="true">✓</div> Official past papers &amp; mark schemes, 2019–2026</li>
-                    <li><div class="check" aria-hidden="true">✓</div> Core and Extended coverage</li>
-                    <li><div class="check" aria-hidden="true">✓</div> Works on any device, nothing to install</li>
-                </ul>
+    <!-- CALL TO ACTION -->
+    <section class="cta-section reveal">
+        <div class="cta-band">
+            <div class="cta-text">
+                <div class="section-kicker">Ready when you are</div>
+                <h2>Free to use.<br>No account. No catch.</h2>
+                <p>Study guides, real past paper questions and a revision tracker that saves on your own device. Open it and start.</p>
+                <a class="btn-primary" href="pages/lesotho/maths/maths.html">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    Start Revising Now
+                </a>
             </div>
-
-            <div class="pricing-card-main reveal" style="transition-delay: 0.15s;">
-                <div class="pricing-card-top">
-                    <div class="pricing-badge-2"><div class="blink"></div> FREE ACCESS</div>
-                    <div class="price-display">
-                        <div class="price-main">Free</div>
-                    </div>
-                    <div class="price-tag">forever · no card, no account</div>
-                </div>
-
-                <div class="pricing-card-bottom">
-                    <div class="payment-steps">
-                        <div class="payment-step-item">
-                            <div class="ps-num">1</div>
-                            <div class="ps-text">Open the <strong>Study Hub</strong></div>
-                        </div>
-                        <div class="payment-step-item">
-                            <div class="ps-num">2</div>
-                            <div class="ps-text">Pick a topic, or jump straight into the <strong>Question Bank</strong></div>
-                        </div>
-                        <div class="payment-step-item">
-                            <div class="ps-num">3</div>
-                            <div class="ps-text">Track your progress as you go, <strong>automatically saved</strong></div>
-                        </div>
-                    </div>
-
-                    <a class="buy-btn" href="pages/lesotho/maths/maths.html">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        Start Revising Now
-                    </a>
-
-                    <div class="pricing-footer-note">No sign-up. No spam. Just revision.</div>
-                </div>
-            </div>
+            <img class="koena koena-cta"
+                 src="koena/koena-glee-720.webp"
+                 srcset="koena/koena-glee-360.webp 360w, koena/koena-glee-720.webp 720w"
+                 sizes="(max-width: 900px) 60vw, 300px"
+                 alt="" width="720" height="964" loading="lazy">
         </div>
     </section>
 
