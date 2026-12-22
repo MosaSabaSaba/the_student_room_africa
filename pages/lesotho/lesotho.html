@@ -449,7 +449,33 @@
     </div>
     </footer>
 
+    <script>
+        // Save chosen subject when a learner clicks a card (country auto-detected from URL)
+        document.querySelectorAll('.subject-card.available').forEach(card => {
+            card.addEventListener('click', () => {
+            const href = card.getAttribute('href') || '';
+            const subjectId = href.split('/')[0] || null;
+            const subjectName = card.querySelector('.subject-name')?.textContent.trim() || null;
+
+            const parts = window.location.pathname.split('/').filter(Boolean);
+            const pagesIdx = parts.indexOf('pages');
+            const countryId = pagesIdx >= 0 ? parts[pagesIdx + 1] : null;
+            const countryName = document.querySelector('.breadcrumbs a')?.textContent.trim() || null;
+
+            if (countryId && subjectId && window.SubjectStore) {
+                SubjectStore.set({
+                country:   countryName,
+                countryId: countryId,
+                subject:   subjectName,
+                subjectId: subjectId,
+                url:       href
+                });
+            }
+            });
+        });
+    </script>
+
     <script src="../js/contentScript.js"></script>
-    <script src="../js/mobileNav.js"></script>
+    <!-- <script src="../js/mobileNav.js"></script> -->
 </body>
 </html>
