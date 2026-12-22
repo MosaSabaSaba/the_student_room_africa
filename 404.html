@@ -51,11 +51,11 @@
                      border: 1px solid var(--border); color: #75b5fd; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
         .cta-row a:hover { border-color: var(--accent); background: var(--bg-secondary); text-decoration: none; }
         @media (max-width: 640px) { .legal-page { padding: 2rem 1rem 3rem; } }
-        .nf { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; align-items: end; }
+        .nf { display: grid; grid-template-columns: 340px 1fr; gap: 2.5rem; align-items: end; }
         .nf-text { align-self: center; min-width: 0; }
-        .nf-art { position: relative; }
+        .nf-art { position: relative; }  /* Koena on the left; it comes first in the HTML */
         .nf-art .koena { display: block; width: 100%; max-width: 100%; height: auto; }
-        @media (max-width: 760px) { .nf { grid-template-columns: minmax(0, 1fr); } .nf-art { order: -1; width: min(70%, 240px); margin: 0 auto; } }
+        @media (max-width: 760px) { .nf { grid-template-columns: minmax(0, 1fr); } .nf-art { width: min(70%, 240px); margin: 0 auto; } }
     </style>
     <link rel="stylesheet" href="/pages/css/footer.css" />
 </head>
@@ -66,6 +66,13 @@
     <!-- CONTENT (no sidebar, no toc) -->
     <main class="legal-page">
         <div class="nf">
+            <div class="nf-art">
+                <img class="koena" src="/koena/koena-404-360.webp"
+                    srcset="/koena/koena-404-360.webp 360w, /koena/koena-404-720.webp 720w"
+                    sizes="(max-width: 760px) 70vw, 340px"
+                    alt="Koena, the Student Room Africa robot crocodile, scratching his head over a map marked 404" width="360" height="484">
+            </div>
+
             <div class="nf-text">
                 <h1>Page not found</h1>
                 <p class="lead">Sorry, we could not find that page.</p>
@@ -79,13 +86,6 @@
                     <a href="/pages/lesotho/maths/tracker.html">Revision tracker</a>
                     <a href="/index.html">Home</a>
                 </div>
-            </div>
-
-            <div class="nf-art">
-                <img class="koena" src="/koena/koena-404-360.webp"
-                    srcset="/koena/koena-404-360.webp 360w, /koena/koena-404-720.webp 720w"
-                    sizes="(max-width: 760px) 70vw, 340px"
-                    alt="Koena, the Student Room Africa robot crocodile, scratching his head over a map marked 404" width="360" height="484">
             </div>
         </div>
     </main>

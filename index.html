@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2196SE4PND"></script>
     <script>
@@ -48,965 +48,183 @@
 
     <style>
         :root {
-            /* Premium black (Vercel/Linear cool neutral) — matches
-               the rest of The Student Room Africa's design system. */
-            --ink: #0a0a0a;
-            --ink-2: #111111;
-            --ink-3: #171717;
-            --ink-4: #1c1c1c;
-            --surface: #171717;
-            --line: rgba(255,255,255,0.07);
-            --line-2: rgba(255,255,255,0.12);
-            --electric: #1f6feb;
-            --electric-dim: rgba(31,111,235,0.14);
-            --electric-dim2: rgba(31,111,235,0.07);
-            --hot: #f87171;
-            --white: #f5f5f5;
-            --off-white: #d4d4d4;
-            --grey: #8a8a8a;
-            --grey-2: #a3a3a3;
-            --brand: #1f6feb;
-            --brand-light:#4f8ef7;
+            --ink: #0a0a0a;  --ink-2: #111111;  --ink-3: #171717;  --ink-4: #1c1c1c;
+            --line: rgba(255,255,255,0.07);  --line-2: rgba(255,255,255,0.12);
+            --electric: #1f6feb;  --electric-dim: rgba(31,111,235,0.16);  --electric-dim2: rgba(31,111,235,0.08);
+            --brand: #1f6feb;  --brand-light: #4f8ef7;
+            --croc: #17b564;                      /* Koena's green */
+            --white: #f5f5f5;  --off-white: #d4d4d4;  --grey: #8a8a8a;  --grey-2: #a3a3a3;
+            --display: 'Bricolage Grotesque', 'Sora', system-ui, sans-serif;
+            --body: 'Sora', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
         }
-
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
         html { scroll-behavior: smooth; }
+        body { font-family: var(--body); font-size: 18px; background: var(--ink); color: var(--off-white); overflow-x: hidden; line-height: 1.65; }
+        img { max-width: 100%; }
 
-        body {
-            font-family: 'Sora', 'Outfit', sans-serif;
-            background: var(--ink);
-            color: var(--off-white);
-            overflow-x: hidden;
-            line-height: 1.6;
+        /* ─── MASTHEAD: the name, big and centred ─── */
+        .masthead { text-align: center; padding: 44px 24px 0; position: relative; z-index: 2; }
+        .wordmark {
+            display: block; text-decoration: none; color: var(--white);
+            font-family: var(--display); font-weight: 800;
+            font-size: clamp(46px, 12vw, 168px);
+            line-height: 0.9; letter-spacing: -0.045em;
+            max-width: 7em; margin: 0 auto; text-wrap: balance;
         }
-
-        /* ─── NOISE OVERLAY ─── */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-            opacity: 0.025;
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        /* ─── NAV ─── */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 20px 48px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--line);
-            background: rgba(10,10,15,0.7);
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 800;
-            font-size: 20px;
-            color: var(--white);
-            letter-spacing: -0.5px;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(0.8); }
-        }
-
-        .setup-logo {
-            width: 36px; height: 36px;
-            background: linear-gradient(135deg, var(--brand), var(--brand-light));
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 14px; margin-bottom: 22px;
-            box-shadow: 0 8px 24px rgba(79,63,240,.35);
-        }
-
-        .nav-pill {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            color: var(--electric);
-            border: 1px solid rgba(31,111,235,0.3);
-            padding: 6px 14px;
-            border-radius: 100px;
-            letter-spacing: 0.05em;
-            background: var(--electric-dim2);
-        }
+        .wordmark span { color: var(--electric); }
 
         /* ─── HERO ─── */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 140px 48px 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-bg-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(var(--line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--line) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 100%);
-        }
-
-        .hero-glow {
-            position: absolute;
-            width: 700px;
-            height: 700px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(31,111,235,0.06) 0%, transparent 70%);
-            top: -100px;
-            right: -100px;
-            pointer-events: none;
-        }
-
-        .hero-glow-2 {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
-            bottom: 0;
-            left: 10%;
-            pointer-events: none;
-        }
-
+        .hero { position: relative; padding: 40px 48px 110px; overflow: hidden; }
+        .blob { position: absolute; border-radius: 58% 42% 60% 40% / 45% 55% 45% 55%; pointer-events: none; filter: blur(0); }
+        .blob-blue  { width: 620px; height: 560px; background: radial-gradient(circle at 40% 40%, rgba(31,111,235,0.30), rgba(31,111,235,0.04) 70%); right: -160px; top: 0; }
+        .blob-green { width: 520px; height: 480px; background: radial-gradient(circle at 50% 50%, rgba(23,181,100,0.22), rgba(23,181,100,0.03) 70%); left: -120px; bottom: -40px; }
         .hero-inner {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
+            position: relative; z-index: 1; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center;
         }
-
+        .hero-right { order: -1; }   /* Koena on the left. Delete this line to put him on the right. */
+        .hero-art { position: relative; display: flex; justify-content: center; align-items: flex-end; padding-top: 110px; }
+        .koena { display: block; height: auto; position: relative; }
+        .koena-hero { width: min(100%, 470px); }
+        .speech {
+            position: absolute; top: 0; left: 50%; transform: translateX(-42%) rotate(-3deg);
+            width: max-content; max-width: min(340px, 92%); text-align: center;
+            background: var(--electric); color: #fff;
+            font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.3;
+            padding: 18px 24px; border-radius: 30px; z-index: 2;
+            box-shadow: 6px 6px 0 #0b3a8a;
+        }
+        .speech::after {
+            content: ''; position: absolute; left: 30%; bottom: -12px; width: 26px; height: 26px;
+            background: var(--electric); transform: rotate(45deg); border-radius: 5px;
+        }
         .hero-eyebrow {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--electric);
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            display: inline-block; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+            color: #fff; background: var(--croc); padding: 7px 16px; border-radius: 100px; transform: rotate(-2deg); margin-bottom: 28px;
         }
-
-        .hero-eyebrow::before {
-            content: '';
-            width: 30px;
-            height: 1px;
-            background: var(--electric);
-        }
-
         h1 {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(40px, 5vw, 60px);
-            font-weight: 800;
-            line-height: 1.08;
-            letter-spacing: -2px;
-            color: var(--white);
-            margin-bottom: 28px;
+            font-family: var(--display); font-weight: 800; color: var(--white);
+            font-size: clamp(44px, 6.2vw, 92px); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 28px;
         }
-
         h1 em {
-            font-style: normal;
-            color: var(--electric);
-            position: relative;
+            font-style: normal; color: var(--brand-light);
+            background: linear-gradient(transparent 66%, rgba(31,111,235,0.38) 66% 92%, transparent 92%);
+            -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.06em;
         }
-
-        .hero-sub {
-            font-size: 17px;
-            color: var(--grey-2);
-            line-height: 1.7;
-            margin-bottom: 40px;
-            max-width: 480px;
-        }
-
-        .hero-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
+        .hero-sub { font-size: 20px; color: var(--grey-2); line-height: 1.6; margin-bottom: 38px; max-width: 520px; }
         .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--electric);
-            color: #fff;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
-            padding: 14px 28px;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            letter-spacing: -0.3px;
-            transition: all 0.2s ease;
-            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 10px; background: var(--electric); color: #fff;
+            font-family: var(--display); font-weight: 800; font-size: 20px; padding: 18px 36px; border-radius: 100px;
+            text-decoration: none; box-shadow: 5px 5px 0 #0b3a8a; transition: transform .15s ease, box-shadow .15s ease;
         }
+        .btn-primary:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 #0b3a8a; }
+        .hero-stats { display: flex; gap: 44px; margin-top: 54px; flex-wrap: wrap; }
+        .stat { display: flex; flex-direction: column; }
+        .stat-n { font-family: var(--display); font-size: 46px; font-weight: 800; color: var(--white); letter-spacing: -0.03em; line-height: 1.05; }
+        .stat-n span { color: var(--croc); }
+        .stat-l { font-size: 14px; color: var(--grey); }
 
-        .btn-primary:hover {
-            background: #4f8ef7;
-            transform: translateY(-1px);
-            box-shadow: 0 12px 32px rgba(31,111,235,0.3);
+        /* ─── RIBBON ─── */
+        .ribbon-wrap { overflow: hidden; padding: 26px 0; margin-top: -40px; position: relative; z-index: 3; }
+        .ribbon {
+            background: var(--electric); color: #fff; transform: rotate(-1.6deg); width: 106%; margin-left: -3%;
+            padding: 20px 0; text-align: center; font-family: var(--display); font-weight: 800;
+            font-size: clamp(18px, 2.4vw, 30px); letter-spacing: -0.01em; text-transform: uppercase;
+            white-space: nowrap; overflow: hidden;
         }
+        .ribbon i { font-style: normal; color: #0a0a0a; padding: 0 0.7em; }
 
-        .btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: transparent;
-            color: var(--grey-2);
-            font-size: 14px;
-            cursor: pointer;
-            border: none;
-            padding: 14px 0;
-            transition: color 0.2s;
-            text-decoration: none;
+        /* ─── SHARED SECTION BITS ─── */
+        .section-head { text-align: center; max-width: 820px; margin: 0 auto 72px; }
+        .kicker {
+            display: inline-block; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+            color: #fff; background: var(--electric); padding: 7px 16px; border-radius: 100px; transform: rotate(2deg); margin-bottom: 22px;
         }
+        .kicker.green { background: var(--croc); transform: rotate(-2deg); }
+        .title { font-family: var(--display); font-weight: 800; color: var(--white); font-size: clamp(38px, 6vw, 76px); line-height: 1; letter-spacing: -0.035em; }
+        .title em { font-style: normal; color: var(--brand-light); }
+        .sub { margin: 22px auto 0; font-size: 20px; color: var(--grey-2); max-width: 600px; }
 
-        .btn-ghost:hover { color: var(--off-white); }
-
-        /* Stats row */
-        .hero-stats {
-            display: flex;
-            gap: 40px;
-            margin-top: 52px;
-            padding-top: 40px;
-            border-top: 1px solid var(--line);
-        }
-
-        .stat { display: flex; flex-direction: column; gap: 4px; }
-
-        .stat-n {
-            font-family: 'Manrope', sans-serif;
-            font-size: 30px;
-            font-weight: 800;
-            color: var(--white);
-            letter-spacing: -1px;
-        }
-
-        .stat-n span { color: var(--electric); }
-
-        .stat-l {
-            font-size: 12px;
-            color: var(--grey);
-            letter-spacing: 0.02em;
-        }
-
-        /* ─── DEMO CARD ─── */
+        /* ─── DEMO ─── */
+        .demo-section { padding: 120px 48px 80px; position: relative; }
+        .demo-stage { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0; align-items: end; }
         .demo-card {
-            background: var(--ink-3);
-            border: 1px solid var(--line-2);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow:
-                0 0 0 1px rgba(255,255,255,0.03),
-                0 40px 80px rgba(0,0,0,0.5);
+            background: var(--ink-3); border: 2px solid var(--line-2); border-radius: 32px; overflow: hidden;
+            transform: rotate(-2deg); box-shadow: 10px 10px 0 rgba(31,111,235,0.35); position: relative; z-index: 1;
         }
+        .demo-titlebar { background: var(--ink-4); padding: 14px 22px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+        .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+        .dot-r { background: #f87171; } .dot-y { background: #fbbf24; } .dot-g { background: #4ade80; }
+        .demo-titlebar-label { font-family: var(--mono); font-size: 12px; color: var(--grey); margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .demo-body { padding: 30px; }
+        .demo-section-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); margin-bottom: 10px; }
+        .demo-input-block { background: var(--ink-2); border-radius: 18px; padding: 18px 20px; font-size: 17px; color: var(--off-white); margin-bottom: 18px; }
+        .demo-arrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; }
+        .demo-arrow-line { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--electric), transparent); opacity: .35; }
+        .demo-tag { font-family: var(--mono); font-size: 12px; background: var(--electric-dim); color: var(--brand-light); padding: 5px 12px; border-radius: 100px; white-space: nowrap; }
+        .demo-output-block { background: var(--electric-dim2); border-radius: 18px; padding: 20px 22px; font-size: 17px; color: var(--off-white); line-height: 1.7; }
+        .demo-output-block strong { color: var(--brand-light); }
+        .demo-footer { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 12px; color: var(--grey); font-family: var(--mono); }
+        .demo-footer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--electric); flex-shrink: 0; }
+        .koena-side { width: min(100%, 330px); justify-self: center; margin-left: -56px; z-index: 2; }
 
-        .demo-titlebar {
-            background: var(--ink-4);
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid var(--line);
+        /* ─── TRUST NOTE ─── */
+        .trust { max-width: 980px; margin: 40px auto 0; padding: 0 24px; }
+        .trust-inner {
+            background: var(--electric-dim); border-radius: 60px; padding: 26px 44px; text-align: center;
+            font-size: 19px; color: var(--off-white); transform: rotate(0.8deg);
         }
+        .trust-inner strong { color: var(--brand-light); }
+        .trust-inner i { color: var(--croc); margin-right: 8px; }
 
-        .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-        .dot-r { background: #f87171; }
-        .dot-y { background: #fbbf24; }
-        .dot-g { background: #4ade80; }
-
-        .demo-titlebar-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: var(--grey);
-            margin-left: auto;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .demo-body { padding: 24px; }
-
-        .demo-section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--grey);
-            margin-bottom: 10px;
-        }
-
-        .demo-input-block {
-            background: var(--ink-2);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 14px 16px;
-            font-size: 13px;
-            color: var(--grey-2);
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-
-        .demo-arrow {
-            text-align: center;
-            margin: 10px 0;
-            color: var(--electric);
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .demo-arrow-line {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--electric), transparent);
-            opacity: 0.3;
-        }
-
-        .demo-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            background: var(--electric-dim);
-            color: var(--electric);
-            padding: 3px 8px;
-            border-radius: 4px;
-            white-space: nowrap;
-        }
-
-        .demo-output-block {
-            background: var(--electric-dim2);
-            border: 1px solid rgba(31,111,235,0.15);
-            border-radius: 8px;
-            padding: 14px 16px;
-            font-size: 13px;
-            color: var(--off-white);
-            line-height: 1.7;
-        }
-
-        .demo-output-block strong {
-            color: var(--electric);
-            font-weight: 600;
-        }
-
-        .demo-footer {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid var(--line);
-            font-size: 11px;
-            color: var(--grey);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .demo-footer-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--electric);
-            box-shadow: 0 0 8px var(--electric);
-            flex-shrink: 0;
-        }
-
-        /* ─── SECTION WRAPPER ─── */
-        .section {
-            padding: 100px 48px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            margin-bottom: 64px;
-        }
-
-        .section-kicker {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--electric);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .section-kicker::before {
-            content: '';
-            width: 24px;
-            height: 1px;
-            background: var(--electric);
-        }
-
-        .section-title {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(28px, 4vw, 42px);
-            font-weight: 800;
-            color: var(--white);
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-        }
-
-        .section-sub {
-            margin-top: 16px;
-            font-size: 16px;
-            color: var(--grey-2);
-            max-width: 560px;
-        }
-
-        /* ─── FEATURES ─── */
-        .features-section {
-            padding: 100px 48px;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .features-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--line);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            overflow: hidden;
-            margin-top: 56px;
-        }
-
-        .feat {
-            background: var(--ink-2);
-            padding: 36px 32px;
-            transition: background 0.25s;
-            cursor: default;
-        }
-
-        .feat:hover { background: var(--ink-3); }
-
-        .feat-num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: var(--grey);
-            margin-bottom: 20px;
-        }
-
+        /* ─── FEATURES (no boxes) ─── */
+        .features-section { padding: 130px 48px 60px; }
+        .features-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 56px; }
+        .feat:nth-child(3n+2) { margin-top: 56px; }
         .feat-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            background: var(--electric-dim);
-            border: 1px solid rgba(31,111,235,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            margin-bottom: 20px;
-            color: var(--electric);
+            width: 76px; height: 76px; display: flex; align-items: center; justify-content: center;
+            font-size: 28px; color: #fff; margin-bottom: 24px; background: var(--electric);
+            border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%; transform: rotate(-6deg);
         }
-
-        .feat h3 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 12px;
-            letter-spacing: -0.4px;
-        }
-
-        .feat p {
-            font-size: 14px;
-            color: var(--grey-2);
-            line-height: 1.65;
-        }
+        .feat:nth-child(3n+2) .feat-icon { background: var(--croc); border-radius: 42% 58% 45% 55% / 55% 45% 55% 45%; transform: rotate(5deg); }
+        .feat:nth-child(3n) .feat-icon { background: #0b3a8a; }
+        .feat h3 { font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+        .feat p { font-size: 17px; color: var(--grey-2); line-height: 1.65; }
 
         /* ─── HOW IT WORKS ─── */
-        .how-section {
-            padding: 100px 48px;
-        }
-
-        .how-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 56px;
-        }
-
-        .step-card {
-            background: var(--ink-2);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 32px;
-            position: relative;
-        }
-
+        .how-section { padding: 120px 48px 80px; }
+        .steps-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+        .step:nth-child(2) { margin-top: 60px; }
         .step-num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 52px;
-            font-weight: 400;
-            color: var(--line-2);
-            line-height: 1;
-            margin-bottom: 24px;
-            letter-spacing: -2px;
+            font-family: var(--display); font-weight: 800; font-size: 150px; line-height: 0.85; letter-spacing: -0.06em;
+            color: transparent; -webkit-text-stroke: 2.5px var(--electric); margin-bottom: 14px;
         }
+        .step:nth-child(2) .step-num { -webkit-text-stroke-color: var(--croc); }
+        .step h3 { font-family: var(--display); font-size: 30px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+        .step p { font-size: 17px; color: var(--grey-2); }
 
-        .step-card h3 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
+        /* ─── CALL TO ACTION ─── */
+        .cta-section { padding: 150px 48px 110px; }
+        .cta-band {
+            position: relative; max-width: 1120px; margin: 0 auto; background: var(--electric);
+            border-radius: 70px 160px 70px 160px / 70px 120px 70px 120px; padding: 72px 64px;
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; box-shadow: 12px 12px 0 #0b3a8a;
         }
+        .cta-text .kicker { background: #0a0a0a; }
+        .cta-text h2 { font-family: var(--display); font-weight: 800; color: #fff; font-size: clamp(42px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.04em; margin-bottom: 18px; }
+        .cta-text p { font-size: 19px; color: rgba(255,255,255,0.88); margin-bottom: 32px; max-width: 460px; }
+        .cta-text .btn-primary { background: #fff; color: var(--electric); box-shadow: 5px 5px 0 #0a0a0a; }
+        .cta-text .btn-primary:hover { box-shadow: 3px 3px 0 #0a0a0a; }
+        .koena-cta { width: min(100%, 360px); justify-self: center; margin-top: -170px; margin-bottom: -112px; }
 
-        .step-card p {
-            font-size: 14px;
-            color: var(--grey-2);
-            line-height: 1.65;
-        }
-
-        .step-card::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--electric), transparent);
-            border-radius: 0 0 12px 12px;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .step-card:hover::after { opacity: 1; }
-
-        /* ─── TESTIMONIAL ─── */
-        .testimonial-section {
-            padding: 80px 48px;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            background: var(--ink-2);
-        }
-
-        .testimonial-inner {
-            max-width: 700px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .quote-marks {
-            font-family: 'Manrope', sans-serif;
-            font-size: 80px;
-            color: var(--electric);
-            line-height: 0.5;
-            margin-bottom: 32px;
-            opacity: 0.4;
-        }
-
-        .quote-text {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(18px, 2.5vw, 24px);
-            font-weight: 600;
-            color: var(--white);
-            line-height: 1.5;
-            letter-spacing: -0.5px;
-            margin-bottom: 32px;
-        }
-
-        .quote-author {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .author-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--electric);
-            background: var(--electric-dim);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-            font-size: 13px;
-            color: var(--electric);
-        }
-
-        .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
-
-        .author-info { text-align: left; }
-
-        .author-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--off-white);
-        }
-
-        .author-role {
-            font-size: 12px;
-            color: var(--grey);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* ─── API NOTICE ─── */
-        .api-banner {
-            max-width: 1200px;
-            margin: 0 auto 0;
-            padding: 0 48px;
-        }
-
-        .api-banner-inner {
-            background: var(--ink-3);
-            border: 1px solid rgba(31,111,235,0.2);
-            border-radius: 12px;
-            padding: 20px 28px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .api-banner-icon {
-            font-size: 22px;
-            color: var(--electric);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .api-banner-text {
-            font-size: 14px;
-            color: var(--grey-2);
-            line-height: 1.5;
-        }
-
-        .api-banner-text strong { color: var(--electric); }
-
-        /* ─── PRICING ─── */
-        .pricing-section {
-            padding: 100px 48px;
-        }
-
-        .pricing-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: start;
-        }
-
-        .pricing-left h2 {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(28px, 3vw, 38px);
-            font-weight: 800;
-            color: var(--white);
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .pricing-left p {
-            font-size: 15px;
-            color: var(--grey-2);
-            line-height: 1.7;
-            margin-bottom: 32px;
-        }
-
-        .features-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .features-list li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            color: var(--grey-2);
-        }
-
-        .check {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--electric-dim);
-            border: 1px solid rgba(31,111,235,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 9px;
-            color: var(--electric);
-            flex-shrink: 0;
-        }
-
-        .pricing-card-main {
-            background: var(--ink-3);
-            border: 1px solid var(--line-2);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .pricing-card-top {
-            padding: 32px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .pricing-badge-2 {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            color: var(--electric);
-            background: var(--electric-dim);
-            border: 1px solid rgba(31,111,235,0.2);
-            padding: 4px 10px;
-            border-radius: 4px;
-            letter-spacing: 0.08em;
-            margin-bottom: 24px;
-        }
-
-        .pricing-badge-2 .blink {
-            width: 5px;
-            height: 5px;
-            background: var(--electric);
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-
-        .price-display {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            margin-bottom: 4px;
-        }
-
-        .price-main {
-            font-family: 'Manrope', sans-serif;
-            font-size: 56px;
-            font-weight: 800;
-            color: var(--white);
-            letter-spacing: -3px;
-            line-height: 1;
-        }
-
-        .price-was {
-            font-size: 20px;
-            color: var(--grey);
-            text-decoration: line-through;
-        }
-
-        .price-tag {
-            font-size: 13px;
-            color: var(--grey);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .discount-pill {
-            display: inline-block;
-            background: rgba(248,113,113,0.15);
-            color: var(--hot);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid rgba(248,113,113,0.25);
-            margin-top: 8px;
-        }
-
-        .pricing-card-bottom {
-            padding: 28px 32px 32px;
-        }
-
-        .payment-steps {
-            margin-bottom: 24px;
-        }
-
-        .payment-step-item {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-
-        .ps-num {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: var(--electric-dim);
-            border: 1px solid rgba(31,111,235,0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: var(--electric);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .ps-text {
-            font-size: 13px;
-            color: var(--grey-2);
-            line-height: 1.5;
-        }
-
-        .ps-text strong { color: var(--off-white); }
-
-        .code-block {
-            background: var(--ink-2);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 14px 18px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 14px;
-            text-align: center;
-            color: var(--electric);
-            letter-spacing: 0.1em;
-            margin: 16px 0;
-        }
-
-        .contact-line {
-            font-size: 12px;
-            color: var(--grey);
-            font-family: 'JetBrains Mono', monospace;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .contact-line a {
-            color: var(--grey-2);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .contact-line a:hover { color: var(--electric); }
-
-        .buy-btn {
-            width: 100%;
-            background: var(--electric);
-            color: var(--ink);
-            font-family: 'Manrope', sans-serif;
-            font-weight: 800;
-            font-size: 15px;
-            padding: 16px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            letter-spacing: -0.3px;
-            transition: all 0.25s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            animation: btn-pulse 3s infinite ease-in-out;
-        }
-
-        @keyframes btn-pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(31,111,235,0.3); }
-            50% { box-shadow: 0 0 0 8px rgba(31,111,235,0); }
-        }
-
-        .buy-btn:hover {
-            background: #4f8ef7;
-            transform: translateY(-2px);
-            box-shadow: 0 16px 40px rgba(31,111,235,0.25);
-            animation: none;
-        }
-
-        .pricing-footer-note {
-            margin-top: 14px;
-            text-align: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: var(--grey);
-        }
-
-        /* ─── FAQ ─── */
-        .faq-section {
-            padding: 80px 48px 100px;
-            border-top: 1px solid var(--line);
-        }
-
-        .faq-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .faq-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-top: 56px;
-        }
-
-        .faq-item {
-            background: var(--ink-2);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 24px 28px;
-            transition: border-color 0.2s;
-        }
-
-        .faq-item:hover { border-color: var(--line-2); }
-
-        .faq-q {
-            font-family: 'Manrope', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--off-white);
-            margin-bottom: 10px;
-            letter-spacing: -0.3px;
-        }
-
-        .faq-a {
-            font-size: 13px;
-            color: var(--grey-2);
-            line-height: 1.65;
-        }
+        /* ─── FAQ (no boxes) ─── */
+        .faq-section { padding: 70px 48px 130px; }
+        .faq-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 72px; }
+        .faq-q { font-family: var(--display); font-size: 26px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; display: flex; gap: 14px; align-items: baseline; }
+        .faq-q::before { content: '?'; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--electric); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; transform: translateY(-3px) rotate(-8deg); }
+        .faq-item:nth-child(even) .faq-q::before { background: var(--croc); transform: translateY(-3px) rotate(8deg); }
+        .faq-a { font-size: 17px; color: var(--grey-2); padding-left: 50px; }
 
         /* ─── FOOTER ─── */
         .site-footer {
@@ -1072,296 +290,90 @@
 
         /* ─── RESPONSIVE ─── */
         @media (max-width: 900px) {
-            nav { padding: 16px 24px; }
-            .hero { padding: 120px 24px 60px; }
-            .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+            body { font-size: 17px; }
+            .masthead { padding-top: 30px; }
+            .hero { padding: 28px 24px 90px; }
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
             .hero-right { order: 0; }
-            .features-section, .how-section, .pricing-section, .faq-section, .testimonial-section { padding: 60px 24px; }
-            .section { padding: 60px 24px; }
-            .features-grid, .steps-grid { grid-template-columns: 1fr; }
-            .features-grid { grid-template-columns: repeat(2, 1fr); }
-            .pricing-inner { grid-template-columns: 1fr; }
-            .faq-grid { grid-template-columns: 1fr; }
-            .api-banner { padding: 0 24px; }
-            footer { padding: 24px; flex-direction: column; align-items: flex-start; }
-            .footer-content { grid-template-columns: repeat(2, 1fr); }
+            .hero-art { padding-top: 120px; }
+            .speech { font-size: 17px; }
+            .hero-sub { font-size: 18px; }
+            .demo-section { padding: 90px 24px 60px; }
+            .demo-stage { grid-template-columns: 1fr; gap: 0; }
+            .koena-side { width: min(62%, 260px); margin: 10px 0 0 auto; }
+            .features-section, .how-section { padding: 80px 24px 40px; }
+            .features-grid { grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+            .feat:nth-child(3n+2) { margin-top: 0; }
+            .feat:nth-child(even) { margin-top: 36px; }
+            .steps-grid { grid-template-columns: 1fr; gap: 36px; }
+            .step:nth-child(2) { margin-top: 0; }
+            .step-num { font-size: 110px; }
+            .cta-section { padding: 120px 24px 80px; }
+            .cta-band { grid-template-columns: 1fr; padding: 48px 32px 0; border-radius: 48px 90px 48px 90px / 48px 70px 48px 70px; }
+            .koena-cta { width: min(70%, 280px); margin: 0 auto; margin-top: 0; margin-bottom: -2px; }
+            .cta-band { overflow: visible; }
+            .faq-section { padding: 40px 24px 90px; }
+            .faq-grid { grid-template-columns: 1fr; gap: 40px; }
             .site-footer { padding: 48px 24px 24px; }
-            h1 { font-size: 36px; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
         }
-
         @media (max-width: 600px) {
+            .wordmark { font-size: clamp(46px, 14.5vw, 90px); }
             .features-grid { grid-template-columns: 1fr; }
-            .hero-stats { gap: 16px; }
-            .stat-n { font-size: 22px; letter-spacing: -0.5px; }
-            .stat-l { font-size: 10px; }
+            .feat:nth-child(even) { margin-top: 0; }
+            .hero-stats { gap: 28px; }
+            .stat-n { font-size: 36px; }
+            .trust-inner { padding: 22px 26px; border-radius: 36px; font-size: 17px; }
+            .ribbon { font-size: 15px; }
             .footer-content { grid-template-columns: 1fr 1fr; gap: 24px; }
-            .footer-section:nth-child(1),
-            .footer-section:nth-child(2) { display: none; }
+            .footer-section:nth-child(1), .footer-section:nth-child(2) { display: none; }
             .footer-bottom { flex-direction: column; align-items: flex-start; }
         }
-
-        /* ══════════════════════════════════════════════════════
-           FINER MOBILE BREAKPOINTS
-           Fixes real overflow (nav bar, demo card titlebar,
-           hero stats) and trims decorative-only elements on
-           the smallest phones (Samsung J4 Core territory).
-           ══════════════════════════════════════════════════════ */
-
-        /* ≤480px — Small phones */
-        @media (max-width: 480px) {
-            nav { padding: 14px 16px; gap: 8px; }
-            .nav-logo {
-                font-size: 16px;
-                min-width: 0;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-            
-            .hero { padding: 110px 16px 48px; }
-            .hero-stats { flex-wrap: wrap; row-gap: 20px; }
-            .quote-marks { font-size: 56px; margin-bottom: 20px; }
-            .step-num { font-size: 38px; margin-bottom: 16px; }
-        }
-
-        /* ≤400px — Very small phones */
         @media (max-width: 400px) {
-            nav { padding: 12px 14px; }
-            .nav-logo { font-size: 14px; gap: 6px; }
-            /* Decorative badge only — first thing to go once
-               the nav genuinely can't fit both items. */
-            .nav-pill { display: none; }
-            h1 { font-size: 30px; letter-spacing: -1px; }
-            .hero-sub { font-size: 15px; }
+            .btn-primary { font-size: 17px; padding: 16px 28px; }
+            .demo-body { padding: 20px; }
             .demo-titlebar-label { font-size: 10px; }
         }
 
-        /* ≤360px — J4 Core territory, the floor for common devices still in use */
-        @media (max-width: 360px) {
-            .hero { padding: 100px 14px 40px; }
-            .stat-n { font-size: 19px; }
-            .stat-l { font-size: 9px; }
-            .demo-body { padding: 16px; }
-            .demo-titlebar { padding: 10px 14px; }
-            .quote-marks { font-size: 44px; margin-bottom: 16px; }
-            .quote-text { line-height: 1.4; }
-        }
-
-        /* ≤320px — iPhone 5 / SE 1st gen, nearly extinct but exists */
-        @media (max-width: 320px) {
-            .nav-logo { font-size: 13px; }
-            h1 { font-size: 26px; }
-            .btn-primary, .btn-ghost { font-size: 13px; padding: 12px 20px; }
-            .feat { padding: 24px 20px; }
-        }
-
-        /* ─── NAV LINKS ─── */
-        .nav-links { display: flex; gap: 28px; }
-        .nav-links a { color: var(--grey-2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-        .nav-links a:hover { color: var(--white); }
-        .nav-logo img { width: 34px; height: 34px; display: block; }
-
-        /* ─── KOENA (the mascot). Every image has the class .koena so you can animate it later ─── */
-        .koena { display: block; height: auto; position: relative; }
-
-        .hero-art {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            padding-top: 84px;
-        }
-        .hero-art::before {
-            content: '';
-            position: absolute;
-            width: min(100%, 480px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            background: radial-gradient(circle, rgba(31,111,235,0.18) 0%, rgba(47,191,110,0.07) 45%, transparent 70%);
-        }
-        .koena-hero { width: min(100%, 400px); }
-        /* Desktop: Koena on the left, text on the right. Delete this rule to put him back on the right. */
-        .hero-right { order: -1; }
-
-        .speech {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: max-content;
-            max-width: min(280px, 90%);
-            text-align: center;
-            background: var(--electric);
-            color: #fff;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
-            line-height: 1.35;
-            padding: 14px 18px;
-            border-radius: 18px;
-            z-index: 2;
-            box-shadow: 0 12px 32px rgba(31,111,235,0.3);
-        }
-        .speech::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            bottom: -8px;
-            width: 18px;
-            height: 18px;
-            background: var(--electric);
-            transform: translateX(-50%) rotate(45deg);
-            border-radius: 3px;
-        }
-
-        /* ─── SUBJECTS ─── */
-        .subject-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        .subject {
-            display: flex; flex-direction: column; gap: 14px;
-            background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px;
-            padding: 26px 24px; text-decoration: none; color: inherit;
-            transition: border-color 0.2s, transform 0.2s, background 0.2s;
-        }
-        .subject:hover { border-color: var(--line-2); background: var(--ink-3); transform: translateY(-2px); }
-        .subject.live { border-color: rgba(31,111,235,0.35); }
-        .subject-icon {
-            width: 44px; height: 44px; border-radius: 10px; background: var(--electric-dim);
-            display: flex; align-items: center; justify-content: center; color: var(--electric); font-size: 18px;
-        }
-        .subject h3 { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: -0.4px; }
-        .subject p { font-size: 13px; color: var(--grey-2); line-height: 1.5; }
-        .subject-tag { margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); letter-spacing: 0.06em; text-transform: uppercase; }
-        .subject.live .subject-tag { color: var(--brand-light); }
-
-        /* ─── DEMO SECTION ─── */
-        .demo-section { padding: 100px 48px; border-top: 1px solid var(--line); }
-        .demo-inner { max-width: 1200px; margin: 0 auto; }
-        .demo-stage { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: end; margin-top: 56px; }
-        .koena-side { width: min(100%, 300px); justify-self: center; }
-
-        /* ─── CALL TO ACTION ─── */
-        .cta-section { padding: 0 48px 100px; }
-        .cta-band {
-            max-width: 1200px; margin: 0 auto; background: var(--ink-3);
-            border: 1px solid var(--line-2); border-radius: 20px;
-            display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: end;
-            padding: 56px 56px 0; overflow: hidden;
-        }
-        .cta-text { padding-bottom: 56px; align-self: center; }
-        .cta-text h2 { font-family: 'Manrope', sans-serif; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
-        .cta-text p { font-size: 15px; color: var(--grey-2); line-height: 1.7; margin-bottom: 28px; max-width: 440px; }
-        .koena-cta { width: min(100%, 300px); justify-self: center; }
-
-        @media (max-width: 900px) {
-            .nav-links { display: none; }
-            .hero-art { padding-top: 72px; }
-            .subject-grid { grid-template-columns: repeat(2, 1fr); }
-            .demo-section { padding: 60px 24px; }
-            .demo-stage { grid-template-columns: 1fr; gap: 24px; }
-            .koena-side { width: min(70%, 260px); }
-            .cta-section { padding: 0 24px 60px; }
-            .cta-band { grid-template-columns: 1fr; padding: 40px 28px 0; }
-            .cta-text { padding-bottom: 0; }
-            .koena-cta { width: min(70%, 260px); }
-        }
-        @media (max-width: 480px) {
-            .subject-grid { grid-template-columns: 1fr; }
-            .speech { font-size: 14px; }
-        }
-
-        /* People who turn animation off get none */
+        /* ─── SCROLL REVEALS ─── */
+        .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; }
         }
-
-        /* ─── SCROLL REVEALS ─── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* ─── SEPARATOR ─── */
-        .full-sep {
-            height: 1px;
-            background: var(--line);
-        }
     </style>
     <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-
 <body>
 <noscript><div style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#1c1c1c;color:#f5f5f5;border-top:1px solid #444;padding:10px 16px;font:14px/1.4 system-ui,sans-serif;text-align:center">JavaScript is turned off in your browser. Search, the revision tracker and the mobile menu need it to work, so please turn it on.</div></noscript>
-    <!-- NAV -->
-    <nav>
-        <a href="index.html" class="nav-logo" style="text-decoration:none">
-            The Student Room Africa
-        </a>
-        <div class="nav-links">
-            <a href="pages/lesotho/maths/conversions.html">Study Guide</a>
-            <a href="pages/lesotho/maths/past-papers.html">Past Papers</a>
-            <a href="pages/lesotho/maths/questionBank/question-bank.html">Question Bank</a>
-            <a href="pages/lesotho/maths/tracker.html">Revision Tracker</a>
-        </div>
-        <div class="nav-pill">FREE · NO SIGN-UP</div>
-    </nav>
+    <!-- MASTHEAD -->
+    <header class="masthead">
+        <a class="wordmark" href="index.html">The Student Room <span>Africa</span></a>
+    </header>
 
     <!-- HERO -->
     <section class="hero">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-glow"></div>
-        <div class="hero-glow-2"></div>
-
+        <div class="blob blob-blue"></div>
+        <div class="blob blob-green"></div>
         <div class="hero-inner">
             <div class="hero-left">
                 <div class="hero-eyebrow">LGCSE Revision · Lesotho</div>
                 <h1>Everything You Need to <em>Pass Your LGCSE Exams.</em></h1>
                 <p class="hero-sub">Free study guides, a revision tracker, and practice questions pulled from real ECoL past papers — for Core and Extended level. No login, no cost, ever.</p>
-
-                <div class="hero-actions">
-                    <a class="btn-primary" href="pages/lesotho/lesotho.html">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        Start Revising for Free
-                    </a>
-                    <a class="btn-ghost" href="pages/lesotho/maths/past-papers.html">
-                        Go straight to past papers
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-
-                <div class="hero-stats flex-row">
-                    <div class="stat">
-                        <div class="stat-n">2019<span>–26</span></div>
-                        <div class="stat-l">Past papers covered</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-n">100<span>%</span></div>
-                        <div class="stat-l">Free, always</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-n">0<span></span></div>
-                        <div class="stat-l">Sign-ups required</div>
-                    </div>
-                </div>
+                <a class="btn-primary" href="pages/lesotho/lesotho.html">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    Start Revising for Free
+                </a>
             </div>
-
             <div class="hero-right">
                 <div class="hero-art">
-                    <div class="speech">Stuck on a question? I'll show you the workings.</div>
+                    <div class="speech">Lumela, ke Koena! Your study companion that will be with you every step of the way.</div>
                     <img class="koena koena-hero"
                          src="koena/koena-hero-720.webp"
                          srcset="koena/koena-hero-360.webp 360w, koena/koena-hero-720.webp 720w"
-                         sizes="(max-width: 900px) 80vw, 400px"
+                         sizes="(max-width: 900px) 80vw, 470px"
                          alt="Koena, the Student Room Africa robot crocodile, waving"
                          width="720" height="964" fetchpriority="high">
                 </div>
@@ -1369,50 +381,18 @@
         </div>
     </section>
 
-    <!-- SUBJECTS -->
-    <section class="section reveal" id="subjects">
-        <div class="section-header" style="margin-bottom:40px">
-            <div class="section-kicker">Pick a subject</div>
-            <h2 class="section-title">Where do you want to start?</h2>
-            <div class="section-sub">Mathematics is ready now. More LGCSE subjects are on the way.</div>
-        </div>
-        <div class="subject-grid">
-            <a class="subject live" href="pages/lesotho/maths/maths.html">
-                <div class="subject-icon"><i class="fa-solid fa-calculator"></i></div>
-                <h3>Mathematics</h3>
-                <p>Study guides, question bank, past papers and answers. Core and Extended.</p>
-                <div class="subject-tag">Available now →</div>
-            </a>
-            <a class="subject" href="#">
-                <div class="subject-icon"><i class="fa-solid fa-flask"></i></div>
-                <h3>Physical Science</h3>
-                <p>Past papers with worked answers, on the way.</p>
-                <div class="subject-tag">Coming soon</div>
-            </a>
-            <a class="subject" href="#">
-                <div class="subject-icon"><i class="fa-solid fa-bolt"></i></div>
-                <h3>Physics</h3>
-                <p>Notes and practice questions, on the way.</p>
-                <div class="subject-tag">Coming soon</div>
-            </a>
-            <a class="subject" href="#">
-                <div class="subject-icon"><i class="fa-solid fa-atom"></i></div>
-                <h3>Chemistry</h3>
-                <p>Notes and practice questions, on the way.</p>
-                <div class="subject-tag">Coming soon</div>
-            </a>
-        </div>
-    </section>
+    <div class="ribbon-wrap" aria-hidden="true">
+        <div class="ribbon">Free <i>✦</i> No sign-up <i>✦</i> Core &amp; Extended <i>✦</i> Real ECoL past papers</div>
+    </div>
 
     <!-- DEMO -->
     <section class="demo-section">
-        <div class="demo-inner reveal">
-            <div class="section-header" style="margin-bottom:0">
-                <div class="section-kicker">See it in action</div>
-                <h2 class="section-title">Every question comes with the workings</h2>
-                <div class="section-sub">Try it yourself first, then open the step-by-step solution to check your method, not just your answer.</div>
-            </div>
-            <div class="demo-stage">
+        <div class="section-head reveal">
+            <div class="kicker">See it in action</div>
+            <h2 class="title">Every question comes with the <em>workings</em></h2>
+            <p class="sub">Try it yourself first, then open the step-by-step solution to check your method, not just your answer.</p>
+        </div>
+        <div class="demo-stage reveal">
                     <div class="demo-card">
                         <div class="demo-titlebar">
                             <div class="dot dot-r"></div>
@@ -1450,128 +430,107 @@
                 <img class="koena koena-side"
                      src="koena/koena-teach-happy-720.webp"
                      srcset="koena/koena-teach-happy-360.webp 360w, koena/koena-teach-happy-720.webp 720w"
-                     sizes="(max-width: 900px) 60vw, 300px"
+                     sizes="(max-width: 900px) 60vw, 330px"
                      alt="" width="720" height="964" loading="lazy">
-            </div>
+        </div>
+        <div class="trust reveal" id="features">
+            <div class="trust-inner"><i class="bi bi-mortarboard-fill"></i><strong>Aligned with the ECoL syllabus.</strong> Every study guide, question, and past paper is mapped to the official Lesotho Examinations Council curriculum.</div>
         </div>
     </section>
 
-    <!-- TRUST BANNER -->
-    <div class="api-banner" style="padding-top: 60px;" id="features">
-        <div class="api-banner-inner">
-            <div class="api-banner-icon"><i class="bi bi-mortarboard-fill"></i></div>
-            <div class="api-banner-text"><strong>Aligned with the ECoL syllabus.</strong> Every study guide, question, and past paper is mapped to the official Lesotho Examinations Council curriculum. Completely free, no account required.</div>
-        </div>
-    </div>
-
     <!-- FEATURES -->
-    <section class="features-section" style="padding-top: 80px;">
-        <div class="features-inner reveal">
-            <div class="section-header">
-                <div class="section-kicker">Features</div>
-                <h2 class="section-title">Built for LGCSE Students</h2>
-                <div class="section-sub">Everything you need to study, practice, and track your progress, all in one free place.</div>
-            </div>
-
-            <div class="features-grid">
+    <section class="features-section">
+        <div class="section-head reveal">
+            <div class="kicker green">Features</div>
+            <h2 class="title">Built for <em>LGCSE</em> students</h2>
+            <p class="sub">Everything you need to study, practice, and track your progress, all in one free place.</p>
+        </div>
+        <div class="features-grid reveal">
                 <div class="feat">
-                    <div class="feat-num">01</div>
                     <div class="feat-icon"><i class="fa-solid fa-book-open"></i></div>
                     <h3>Study Guides</h3>
                     <p>Topic-by-topic breakdown of the LGCSE syllabus, with worked examples and exam technique for Core and Extended level.</p>
                 </div>
                 <div class="feat">
-                    <div class="feat-num">02</div>
                     <div class="feat-icon"><i class="fa-solid fa-list-check"></i></div>
                     <h3>Revision Tracker</h3>
                     <p>Mark topics and past papers as done and watch your progress build. Saved automatically on your device, no account needed.</p>
                 </div>
                 <div class="feat">
-                    <div class="feat-num">03</div>
                     <div class="feat-icon"><i class="fa-solid fa-layer-group"></i></div>
                     <h3>Question Bank</h3>
                     <p>Practice questions pulled from real ECoL past papers, grouped by topic so you can focus revision where it matters.</p>
                 </div>
                 <div class="feat">
-                    <div class="feat-num">04</div>
                     <div class="feat-icon"><i class="fa-solid fa-file-lines"></i></div>
                     <h3>Past Papers</h3>
                     <p>Official question papers and mark schemes from 2019–2026, for both Core and Extended examinations.</p>
                 </div>
                 <div class="feat">
-                    <div class="feat-num">05</div>
                     <div class="feat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                     <h3>Core &amp; Extended</h3>
                     <p>Every resource is labeled by tier, so you always know it matches the exam you're actually sitting.</p>
                 </div>
                 <div class="feat">
-                    <div class="feat-num">06</div>
                     <div class="feat-icon"><i class="fa-solid fa-heart"></i></div>
                     <h3>Free, Forever</h3>
                     <p>No subscriptions, no paywalls, no login. Just open the site and start revising.</p>
                 </div>
-            </div>
         </div>
     </section>
 
     <!-- HOW IT WORKS -->
     <section class="how-section">
-        <div class="how-inner reveal">
-            <div class="section-header">
-                <div class="section-kicker">How It Works</div>
-                <h2 class="section-title">Three steps.<br>Zero cost.</h2>
-            </div>
-
-            <div class="steps-grid">
-                <div class="step-card">
+        <div class="section-head reveal">
+            <div class="kicker">How it works</div>
+            <h2 class="title">Three steps.</h2>
+        </div>
+        <div class="steps-grid reveal">
+                <div class="step">
                     <div class="step-num">01</div>
                     <h3>Pick Your Topic</h3>
                     <p>Browse the Study Guide by topic, from Conversions and Interest to Linear Equations and Functions.</p>
                 </div>
-                <div class="step-card">
+                <div class="step">
                     <div class="step-num">02</div>
                     <h3>Learn, Then Practice</h3>
                     <p>Work through the guide, then test yourself with topic-matched questions in the Question Bank.</p>
                 </div>
-                <div class="step-card">
+                <div class="step">
                     <div class="step-num">03</div>
                     <h3>Track Your Progress</h3>
                     <p>Mark topics and papers as done in the Tracker. It saves automatically, right on your device.</p>
                 </div>
-            </div>
-
         </div>
     </section>
 
     <!-- CALL TO ACTION -->
-    <section class="cta-section reveal">
-        <div class="cta-band">
+    <section class="cta-section">
+        <div class="cta-band reveal">
             <div class="cta-text">
-                <div class="section-kicker">Ready when you are</div>
-                <h2>Free to use.<br>No account. No catch.</h2>
+                <div class="kicker">Ready when you are</div>
+                <h2>100% Open access</h2>
                 <p>Study guides, real past paper questions and a revision tracker that saves on your own device. Open it and start.</p>
                 <a class="btn-primary" href="pages/lesotho/maths/maths.html">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     Start Revising Now
                 </a>
             </div>
             <img class="koena koena-cta"
                  src="koena/koena-glee-720.webp"
                  srcset="koena/koena-glee-360.webp 360w, koena/koena-glee-720.webp 720w"
-                 sizes="(max-width: 900px) 60vw, 300px"
+                 sizes="(max-width: 900px) 60vw, 360px"
                  alt="" width="720" height="964" loading="lazy">
         </div>
     </section>
 
     <!-- FAQ -->
     <section class="faq-section">
-        <div class="faq-inner reveal">
-            <div class="section-header">
-                <div class="section-kicker">FAQ</div>
-                <h2 class="section-title">Questions from<br>Students</h2>
-            </div>
-
-            <div class="faq-grid">
+        <div class="section-head reveal">
+            <div class="kicker green">FAQ</div>
+            <h2 class="title">Questions from students</h2>
+        </div>
+        <div class="faq-grid reveal">
                 <div class="faq-item">
                     <h3 class="faq-q">Is this really free?</h3>
                     <div class="faq-a">Yes, completely. No subscription, no trial period, no hidden fees. Everything on this site is free to use, for as long as you need it.</div>
@@ -1596,7 +555,6 @@
                     <h3 class="faq-q">How often is content updated?</h3>
                     <div class="faq-a">Regularly, to reflect any changes to the official ECoL syllabus and to keep adding more practice material over time.</div>
                 </div>
-            </div>
         </div>
     </section>
 
@@ -1649,6 +607,7 @@
             </p>
         </div>
     </footer>
+
 
 
     <script>
