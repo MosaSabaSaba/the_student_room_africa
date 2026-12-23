@@ -130,7 +130,7 @@
     const NAV_ITEMS = [
         {
             label: 'Study Guides',
-            href: SUBJECT_BASE + 'conversions.html',
+            href: SUBJECT_BASE + 'guide.html',
             bodyClass: 'nav-study-guides',
             match: ['conversions', 'interest', 'linear-equations', 'functions', 'lgcse'],
             icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.64-2.58-1-4-1-2.52 0-5.1.8-7 2-1.9-1.2-4.48-2-7-2-1.42 0-2.89.36-4 1v15c1.11-.64 2.58-1 4-1 2.52 0 5.1.8 7 2 1.9-1.2 4.48-2 7-2 1.42 0 2.89.36 4 1V5zm-2 13c-1.2-.5-2.61-.7-4-.7-2.52 0-5.1.8-7 2V7c1.9-1.2 4.48-2 7-2 1.39 0 2.8.2 4 .7v12z"/></svg>'
