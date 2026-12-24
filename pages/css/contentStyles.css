@@ -54,6 +54,37 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+
+/* ── Nav logo ──────────────────────────────────────────────
+   Desktop: icon + brand text (logo-horizontal.svg).
+   Mobile (≤768px): brand text only (logo-wordmark.svg).
+   The text stays in the HTML (font-size:0 hides it visually, not
+   from screen readers), so no page needs editing.
+   Paste this at the END of pages/css/contentStyles.css.
+   You can then delete the old .logo-m font-size rules and the
+   "SRA" ::after rule above.
+   ────────────────────────────────────────────────────────── */
+.logo { overflow: visible; }
+.logo-m {
+    display: block;
+    font-size: 0;
+    color: transparent;
+    width: 300px;
+    height: 41px;
+    background: url("../assets/logo/logo-horizontal.svg") no-repeat left center / contain;
+}
+.logo-m::after { content: none; }
+
+@media (max-width: 768px) {
+    .logo-m {
+        width: 200px;
+        height: 22px;
+        background-image: url("../assets/logo/logo-wordmark.svg");
+    }
+}
+@media (max-width: 400px) { .logo-m { width: 185px; height: 20px; } }
+@media (max-width: 340px) { .logo-m { width: 150px; height: 16px; } }
+
 a { color: #75b5fd; text-decoration: none; }
 a:hover { text-decoration: underline; }
 
@@ -667,6 +698,8 @@ table {
 }
 
 .version { color: #fff !important; }
+
+
 
 /* ── FOOTER ── */
 .site-footer {
