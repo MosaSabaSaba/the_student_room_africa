@@ -55,7 +55,25 @@ body {
 }
 
 
-
+/* ══════════════════════════════════════════════
+   ── NAV LOGO ── (all logo styling lives here)
+   The image path is relative to THIS CSS file.
+   The text stays in the HTML for screen readers.
+   To resize, edit only the clamp() values:
+   smallest, preferred (share of screen), largest.
+══════════════════════════════════════════════ */
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.logo-m {
+    display: block;
+    width: clamp(170px, 50vw, 300px);
+    aspect-ratio: 300 / 41;
+    font-size: 0;
+    background: url("../assets/logo/logo-horizontal.svg") left center / contain no-repeat;
+}
 
 a { color: #75b5fd; text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -74,24 +92,6 @@ a:hover { text-decoration: underline; }
     padding: 0 16px;
     gap: 16px;
 }
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--text-primary);
-    white-space: nowrap;
-    text-decoration: none;
-    letter-spacing: 0;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.logo-m { font-size: 1.3rem; color: #fff; }
-.logo-mdn { color: #fff; }
-.logo-cursor { color: #75b5fd; }
-
 .scrimba-banner { display: none !important; }
 
 .nav-links {
@@ -744,8 +744,6 @@ table {
 @media (max-width: 480px) {
     :root { --topnav-height: 54px; }
     .top-nav { padding: 0 12px; gap: 8px; }
-    .logo { gap: 3px; }
-    .logo-m { font-size: 1.05rem; }
     .breadcrumb-bar { font-size: 0.8rem; padding: 8px 16px; }
 }
 
@@ -753,7 +751,6 @@ table {
 @media (max-width: 400px) {
     :root { --topnav-height: 50px; }
     .top-nav { padding: 0 10px; gap: 6px; }
-    .logo-m { font-size: 0.95rem; }
     .hamburger { width: 32px; height: 32px; padding: 4px; }
 }
 
@@ -761,8 +758,6 @@ table {
 @media (max-width: 360px) {
     :root { --topnav-height: 48px; }
     .top-nav { padding: 0 8px; gap: 4px; }
-    .logo { gap: 2px; }
-    .logo-m { font-size: 0.85rem; }
     .breadcrumb-bar { font-size: 0.72rem; padding: 6px 10px; }
     .hamburger { width: 30px; height: 30px; }
 }
@@ -770,33 +765,4 @@ table {
 /* ≤320px — iPhone 5 / SE 1st gen, nearly extinct but exists */
 @media (max-width: 320px) {
     .top-nav { padding: 0 6px; gap: 3px; }
-    /* At this width there just isn't room for the full name next
-       to a hamburger and search icon. Abbreviate instead of
-       shrinking past legibility. The full text stays in the DOM
-       (font-size: 0 hides it visually, not from screen readers),
-       so "Student Room Africa" is still what gets announced. */
-    .logo-m { font-size: 0; }
-    .logo-m::after {
-        content: "SRA";
-        font-size: 0.95rem;
-    }
-}
-
-
-
-@media (max-width: 400px) { .logo-m { width: 185px; height: 20px; } }
-@media (max-width: 340px) { .logo-m { width: 150px; height: 16px; } }
-
-@media (max-width: 768px) {
-  .main-content ul:not(.toc-list),
-  .main-content ol {
-    margin-left: 0 !important;
-    padding-left: 1.1rem !important;
-  }
-
-  /* nested lists get a little extra indent */
-  .main-content li ul,
-  .main-content li ol {
-    padding-left: 1rem !important;
-  }
 }
