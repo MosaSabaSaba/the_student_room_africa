@@ -72,7 +72,7 @@ body {
     width: clamp(170px, 50vw, 300px);
     aspect-ratio: 300 / 41;
     font-size: 0;
-    background: url("../assets/logo/logo-horizontal.svg") left center / contain no-repeat;
+    background: url("../assets/logo/horizontal-dark-bg.svg") left center / contain no-repeat;
 }
 
 a { color: #75b5fd; text-decoration: none; }
