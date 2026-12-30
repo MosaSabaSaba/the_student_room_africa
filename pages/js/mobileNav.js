@@ -139,19 +139,20 @@ const NAV_ITEMS = [
         icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 4a3 3 0 0 1 6 0h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM16.3 9.8l1.4 1.4-7.2 7.2-4.2-4.2 1.4-1.4 2.8 2.8z"/></svg>'
     },
     {
+        label: 'Past Papers',
+        href: SUBJECT_BASE + 'past-papers.html',
+        bodyClass: 'nav-past-papers',
+        match: ['past-paper'],
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM13.5 4v4.5H18zM8 12h8v1.8H8zM8 16h8v1.8H8z"/></svg>'
+    },
+    {
         label: 'Question Bank',
         href: SUBJECT_BASE + 'questionBank/question-bank.html',
         bodyClass: 'nav-question-bank',
         match: ['question-bank', 'questionbank'],
         icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7a1 1 0 0 1 1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 1 0 2H5a3 3 0 0 1-3-3V8a1 1 0 0 1 1-1z"/><path fill-rule="evenodd" d="M9 2h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM14 5.5a3 3 0 0 0-3 3h1.8a1.2 1.2 0 0 1 2.4 0c0 .4-.2.65-.65 1-.9.7-1.45 1.25-1.45 2.5h1.8c0-.5.2-.75.75-1.15.8-.6 1.35-1.3 1.35-2.35a3 3 0 0 0-3-3zM14 12.85a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3z"/></svg>'
     },
-    {
-        label: 'Past Papers',
-        href: SUBJECT_BASE + 'past-papers.html',
-        bodyClass: 'nav-past-papers',
-        match: ['past-paper'],
-        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM13.5 4v4.5H18zM8 12h8v1.8H8zM8 16h8v1.8H8z"/></svg>'
-    }
+    
 ];
 
     function detectActiveIndex() {

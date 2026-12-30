@@ -69,7 +69,7 @@
     justify-content: center;
     gap: 2px;
     padding: 6px 2px 4px;
-    color: var(--bottomnav-inactive);
+    color: var(--text-body);
     text-decoration: none;
     font-family: var(--font);
     font-size: 0.68rem;
