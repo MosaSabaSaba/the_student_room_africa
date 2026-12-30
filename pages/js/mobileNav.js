@@ -1,10 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    mobileNav.js
    WhatsApp-style mobile navigation for CONTENT PAGES ONLY.
-   ═══════════════════════════════════════════════════════════════ */
-/* ═══════════════════════════════════════════════════════════════
-   mobileNav.js
-   WhatsApp-style mobile navigation for CONTENT PAGES ONLY.
    Also handles shared country + subject context (no extra files).
    ═══════════════════════════════════════════════════════════════ */
 (function () {
@@ -127,36 +123,36 @@
     /* ─────────────────────────────────────────────────────────
        NAV ITEMS
        ───────────────────────────────────────────────────────── */
-    const NAV_ITEMS = [
-        {
-            label: 'Study Guides',
-            href: SUBJECT_BASE + 'guide.html',
-            bodyClass: 'nav-study-guides',
-            match: ['conversions', 'interest', 'linear-equations', 'functions', 'lgcse'],
-            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.64-2.58-1-4-1-2.52 0-5.1.8-7 2-1.9-1.2-4.48-2-7-2-1.42 0-2.89.36-4 1v15c1.11-.64 2.58-1 4-1 2.52 0 5.1.8 7 2 1.9-1.2 4.48-2 7-2 1.42 0 2.89.36 4 1V5zm-2 13c-1.2-.5-2.61-.7-4-.7-2.52 0-5.1.8-7 2V7c1.9-1.2 4.48-2 7-2 1.39 0 2.8.2 4 .7v12z"/></svg>'
-        },
-        {
-            label: 'Tracker',
-            href: SUBJECT_BASE + 'tracker.html',
-            bodyClass: 'nav-tracker',
-            match: ['tracker'],
-            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>'
-        },
-        {
-            label: 'Question Bank',
-            href: SUBJECT_BASE + 'questionBank/question-bank.html',
-            bodyClass: 'nav-question-bank',
-            match: ['question-bank', 'questionbank'],
-            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5.5 11h-2v-2h2v2zm1.07-5.75c-.32.46-.77.71-1.16 1.05-.44.38-.91.83-.91 1.7h-2c0-1.44.62-1.97 1.16-2.42.36-.31.68-.58.89-.92.22-.34.35-.78.35-1.16 0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5h-2c0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5c0 .73-.25 1.35-.93 1.75z"/></svg>'
-        },
-        {
-            label: 'Past Papers',
-            href: SUBJECT_BASE + 'past-papers.html',
-            bodyClass: 'nav-past-papers',
-            match: ['past-paper'],
-            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>'
-        }
-    ];
+const NAV_ITEMS = [
+    {
+        label: 'Study Guides',
+        href: SUBJECT_BASE + 'guide.html',
+        bodyClass: 'nav-study-guides',
+        match: ['conversions', 'interest', 'linear-equations', 'functions', 'lgcse'],
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6.2C9.1 4.9 6.9 4.3 4.5 4.4c-.9 0-1.7.2-2.5.5V18c.8-.3 1.6-.5 2.5-.5 2.4 0 4.6.7 6.5 2zM13 6.2c1.9-1.3 4.1-1.9 6.5-1.8.9 0 1.7.2 2.5.5V18c-.8-.3-1.6-.5-2.5-.5-2.4 0-4.6.7-6.5 2z"/></svg>'
+    },
+    {
+        label: 'Tracker',
+        href: SUBJECT_BASE + 'tracker.html',
+        bodyClass: 'nav-tracker',
+        match: ['tracker'],
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 4a3 3 0 0 1 6 0h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM16.3 9.8l1.4 1.4-7.2 7.2-4.2-4.2 1.4-1.4 2.8 2.8z"/></svg>'
+    },
+    {
+        label: 'Question Bank',
+        href: SUBJECT_BASE + 'questionBank/question-bank.html',
+        bodyClass: 'nav-question-bank',
+        match: ['question-bank', 'questionbank'],
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7a1 1 0 0 1 1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 1 0 2H5a3 3 0 0 1-3-3V8a1 1 0 0 1 1-1z"/><path fill-rule="evenodd" d="M9 2h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM14 5.5a3 3 0 0 0-3 3h1.8a1.2 1.2 0 0 1 2.4 0c0 .4-.2.65-.65 1-.9.7-1.45 1.25-1.45 2.5h1.8c0-.5.2-.75.75-1.15.8-.6 1.35-1.3 1.35-2.35a3 3 0 0 0-3-3zM14 12.85a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3z"/></svg>'
+    },
+    {
+        label: 'Past Papers',
+        href: SUBJECT_BASE + 'past-papers.html',
+        bodyClass: 'nav-past-papers',
+        match: ['past-paper'],
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM13.5 4v4.5H18zM8 12h8v1.8H8zM8 16h8v1.8H8z"/></svg>'
+    }
+];
 
     function detectActiveIndex() {
         for (let i = 0; i < NAV_ITEMS.length; i++) {
