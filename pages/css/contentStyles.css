@@ -622,9 +622,9 @@ ul { margin-left: 2rem; }
     .sidebar-nav li.active > a, .sidebar-nav li.active > .sidebar-drop-btn {
         color: #75b5fd;
         background: var(--accent-bg);
-        border-right: 2px solid var(--accent);
-        border-left: 2px solid transparent;
-        padding-left: 14px;
+        /* border-right: 2px solid var(--accent); */
+        /* border-left: 2px solid transparent; */
+        /* padding-left: 14px; */
         font-weight: 500;
     }
 }
